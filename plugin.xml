@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-ispip"
+        version="1.0.0">
+
+    <name>IsPIPPlugin</name>
+    <description>Detects if another app is in Picture-in-Picture mode over your app</description>
+    <license>MIT</license>
+
+    <!-- JS bridge -->
+    <js-module src="www/ispip.js" name="IsPIP">
+        <clobbers target="cordova.plugins.ispip"/>
+    </js-module>
+
+    <platform name="android">
+
+        <config-file parent="/*" target="res/xml/config.xml">
+            <feature name="IsPIPPlugin">
+                <param name="android-package"
+                       value="com.ispip.security.IsPIPPlugin"/>
+            </feature>
+        </config-file>
+
+        <config-file parent="/*" target="AndroidManifest.xml">
+            <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+            <uses-permission android:name="android.permission.GET_TASKS"/>
+        </config-file>
+
+        <source-file src="src/android/IsPIPPlugin.java"
+                     target-dir="src/com/ispip/security"/>
+
+    </platform>
+
+</plugin>
