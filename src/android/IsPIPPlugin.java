@@ -45,16 +45,32 @@ public class IsPIPPlugin extends CordovaPlugin {
                 if (am != null) {
                     String myPackage = context.getPackageName();
 
-                    List<ActivityManager.AppTask> tasks = am.getAppTasks();
+                    List<ActivityManager.RunningTaskInfo> tasks = am.getRunningTasks(10);
 
-                    for (ActivityManager.AppTask task : tasks) {
-                        ActivityManager.RecentTaskInfo info = task.getTaskInfo();
+                    if (tasks != null) {
+                        for (ActivityManager.RunningTaskInfo task : tasks) {
 
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                            if (info.isRunning &&
-                                info.pictureInPictureParams != null &&
-                                !info.baseActivity.getPackageName().equals(myPackage)) {
-                                return true;
+                            if (task.topActivity == null) continue;
+
+                            String taskPackage = task.topActivity.getPackageName();
+
+                            // Skip our own app
+                            if (taskPackage.equals(myPackage)) continue;
+
+                            // Check if this task is in PiP mode
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                if (task.isRunning && task.numActivities > 0) {
+                                    // PiP tasks have exactly 1 activity and are visible
+                                    if (task.numActivities == 1 && 
+                                        task.topActivity != null) {
+                                        return true;
+                                    }
+                                }
+                            } else {
+                                // Android 8 & 9 fallback
+                                if (task.numActivities == 1) {
+                                    return true;
+                                }
                             }
                         }
                     }
