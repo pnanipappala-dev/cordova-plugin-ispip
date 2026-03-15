@@ -1,0 +1,16 @@
+{
+  "name": "cordova-plugin-ispip",
+  "version": "1.0.0",
+  "description": "Detects if another app is in Picture-in-Picture mode over your app",
+  "cordova": {
+    "id": "cordova-plugin-ispip",
+    "platforms": ["android"]
+  },
+  "keywords": [
+    "cordova",
+    "pip",
+    "picture-in-picture",
+    "security",
+    "android"
+  ]
+}
